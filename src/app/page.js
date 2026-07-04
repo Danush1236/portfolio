@@ -691,26 +691,26 @@ export default function Home() {
 
   <div className="upcoming-card">
     <div className="upcoming-media">
-      <div className="upcoming-image upcoming-image-desktop" aria-hidden="true">
-        <Image
-          src="/image/srilanka.png"
-          alt="Sri Lanka"
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 1300px"
-          className="upcoming-image-content"
-        />
-      </div>
+     <div className="upcoming-image desktop-img" aria-hidden="true">
+  <Image
+    src="/image/srilanka.png"
+    alt="Sri Lanka"
+    fill
+    priority
+    sizes="(max-width: 768px) 100vw, 1300px"
+    className="upcoming-image-content"
+  />
+</div>
 
-      <div className="upcoming-image upcoming-image-mobile" aria-hidden="true">
-        <Image
-          src="/image/srilanka-mobile1.png"
-          alt="Sri Lanka Mobile"
-          fill
-          sizes="(max-width: 768px) 100vw, 600px"
-          className="upcoming-image-content"
-        />
-      </div>
+<div className="upcoming-image mobile-img" aria-hidden="true">
+  <Image
+    src="/image/srilanka-mobile1.png"
+    alt="Sri Lanka Mobile"
+    fill
+    sizes="(max-width: 768px) 100vw, 600px"
+    className="upcoming-image-content"
+  />
+</div>
     </div>
 
     <div className="overlay">
@@ -1115,6 +1115,20 @@ export default function Home() {
   </div>
 {/* Floating Actions */}
 <div className="floating-actions">
+<a
+  href="/image/icon/Danushka_CV.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="resume-float"
+>
+  <div className="resume-icon">
+    <img
+      src="/image/icon/pdf.svg"
+      alt="CV"
+      style={{ width: "34px", height: "35px",alignItems: "center", justifyContent: "center" }}
+    />
+  </div>
+</a>
 
   {/* WhatsApp Button */}
 <a
