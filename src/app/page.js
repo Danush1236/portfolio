@@ -27,58 +27,62 @@ export default function Home() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+  const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+  const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-    if (!serviceId || !templateId || !publicKey) {
-      showToast(
-        "error",
-        "⚠️",
-        "Email setup missing",
-        "Add your EmailJS service, template, and public key in .env.local first."
-      );
-      return;
-    }
+  if (!serviceId || !templateId || !publicKey) {
+    showToast(
+      "error",
+      "⚠️",
+      "Email setup missing",
+      "Check your .env.local file"
+    );
+    return;
+  }
 
-    setIsSending(true);
+  setIsSending(true);
 
-    try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: e.target.name.value,
-          email: e.target.email.value,
-          subject: e.target.subject.value,
-          message: e.target.message.value,
-          to_email: "dilandanushka345@gmail.com",
-          reply_to: e.target.email.value,
-        },
-        publicKey
-      );
+  try {
+    const result = await emailjs.send(
+      serviceId,
+      templateId,
+      {
+        name: e.target.name.value,
+        email: e.target.email.value,
+        subject: e.target.subject.value,
+        message: e.target.message.value,
+        to_email: "dilandanushka345@gmail.com",
+        reply_to: e.target.email.value,
+      },
+      publicKey
+    );
 
-      e.target.reset();
-      showToast(
-        "success",
-        "🎉",
-        "Message Sent!",
-        "Thanks! I received your message and will get back to you soon."
-      );
-    } catch (error) {
-      console.error("Email send failed:", error);
-      showToast(
-        "error",
-        "⚠️",
-        "Message not sent",
-        "Please try again in a moment or contact me directly by email."
-      );
-    } finally {
-      setIsSending(false);
-    }
-  };
+    console.log("EMAILJS SUCCESS:", result);
+
+    e.target.reset();
+
+    showToast(
+      "success",
+      "🎉",
+      "Message Sent!",
+      "Thanks! I received your message."
+    );
+  } catch (error) {
+    console.error("EMAILJS ERROR:", error);
+
+    showToast(
+      "error",
+      "⚠️",
+      "Message not sent",
+      "Please try again or email me directly."
+    );
+  } finally {
+    setIsSending(false);
+  }
+};
 
   useEffect(() => {
     // Reset scroll position when returning to home page
